@@ -173,9 +173,9 @@ pagina('index.html', 'Merchand Alimentación y Bebidas', 'Merchand de Alimentaci
 
 <section class="sobre" id="sobre">
   <div class="galeria">{''.join(f'<figure>{img(a, d + ", grabado del siglo XVIII")}<figcaption class="rotulo"><span>París, s. XVIII</span><span>{c}</span></figcaption></figure>' for a, b, c, d in galeria)}</div>
-  <div class="fijo">
+  <div class="fijo entra">
     <p class="cifra">'22</p>
-    <h2>Merchand<br>Alimentación<br>Bebidas<br>Barcelona</h2>
+    <h2 class="letras">Merchand<br>Alimentación<br>Bebidas<br>Barcelona</h2>
     <!-- PENDIENTE: texto de presentación definitivo (Francesc / Alexander). Este es un borrador. -->
     <p class="rotulo punto">Quiénes somos</p>
     <p>Compramos, vendemos y llevamos producto de un sitio a otro. Trabajamos en tres frentes que se ayudan entre sí: la exportación a África, la venta de bebidas al por mayor y la representación de marcas.</p>

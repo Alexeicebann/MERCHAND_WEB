@@ -101,10 +101,13 @@
         i.style.transform = v ? `translateY(-${i.dataset.n}em)` : '';
       });
     }), { threshold: [0, .9], rootMargin: '0px 0px -12% 0px' });
-    $$('.cifras dd').forEach(dd => {
+    $$('.cifras dd,.cifra').forEach(dd => {
       const n = dd.textContent.trim();
       dd.setAttribute('role', 'img'); dd.setAttribute('aria-label', n);
-      dd.innerHTML = [...n].map((d, k) => `<i data-n="${+d + 10}" style="--i:${k}">${[...Array(20).keys()].map(x => `<span>${x % 10}</span>`).join('')}</i>`).join('');
+      dd.innerHTML = [...n].map((d, k) => {
+        const columna = /\d/.test(d) ? [...Array(+d + 11).keys()].map(x => x % 10) : ['&nbsp;', d];
+        return `<i data-n="${columna.length - 1}" style="--i:${k}">${columna.map(x => `<span>${x}</span>`).join('')}</i>`;
+      }).join('');
       // Cada columna toma el ancho de su cifra final, para que «12» no quede separado
       const ajustar = () => $$('i', dd).forEach((i, k) => {
         const s = document.createElement('span'); s.style.cssText = 'display:inline-block;position:absolute'; s.textContent = n[k];
@@ -113,6 +116,20 @@
       ajustar(); document.fonts?.ready.then(ajustar);
       rueda.observe(dd);
     });
+  }
+
+  // Bloques que entran al bajar: títulos letra a letra y textos detrás. Se repite al volver a pasar.
+  if (!quieto) {
+    $$('.letras').forEach(h => {
+      const lineas = h.innerText.split('\n').map(l => l.trim()).filter(Boolean);
+      h.setAttribute('aria-label', lineas.join(' '));
+      h.innerHTML = lineas.map((l, f) => `<span class="linea" aria-hidden="true">${[...l].map((c, k) => `<b style="--i:${f * 4 + k}">${c === ' ' ? '&nbsp;' : c}</b>`).join('')}</span>`).join('');
+    });
+    const entra = new IntersectionObserver(es => es.forEach(({ target, isIntersecting, boundingClientRect: r }) => {
+      if (isIntersecting) target.classList.add('dentro');
+      else if (r.top > 0) target.classList.remove('dentro');
+    }), { rootMargin: '0px 0px -4% 0px' });
+    $$('.entra>*').forEach(e => { e.classList.add('espera'); entra.observe(e); });
   }
 
   // Burbujas
