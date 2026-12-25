@@ -1,0 +1,9 @@
+CÓMO AÑADIR INFORMACIÓN
+
+Cada archivo de esta carpeta es una página de la web. Cada apartado empieza por "## ".
+Escribe el texto debajo del apartado. Las líneas que empiezan por "//" son preguntas de ayuda y no salen en la web.
+Una línea en blanco separa párrafos. Para poner una palabra en cursiva: *palabra*.
+Para una foto, guárdala en assets/img y escribe:  foto: nombre.jpg | descripción de la foto
+
+Después se generan las páginas:  python3 herramientas/construir.py
+Los apartados vacíos salen con un recuadro de puntos. Para publicar sin ellos:  python3 herramientas/construir.py --final

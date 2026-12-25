@@ -1,0 +1,8 @@
+## Condiciones de venta
+// Pedido mínimo, formas de pago, plazos.
+
+## Almacén y transporte
+// Dónde está el almacén y cómo se entrega.
+
+## Cervezas
+// Marcas y formatos de cerveza que vendéis.

@@ -1,0 +1,8 @@
+## Cómo empezamos con Coca-Cola
+// ¿Desde cuándo la vendéis y cómo empezó?
+
+## Productos y formatos
+// Qué bebidas (Coca-Cola, Zero, Fanta...) y en qué formatos: lata, botella, caja, palé.
+
+## Zona y entregas
+// Dónde servís, en cuánto tiempo y cuál es el pedido mínimo.

@@ -1,0 +1,59 @@
+// Respuestas del asistente de la web. Cada "## " es una pregunta.
+// "palabras:" son las palabras que la activan (basta el principio de la palabra, sin acentos).
+// "enlace:" es opcional:  enlace: pagina.html | Texto del botón
+// "peso: 3" hace que esa respuesta gane cuando coinciden varias.
+// "portada: si" la muestra entre las sugerencias al abrir el chat.
+
+## ¿Qué hace Merchand?
+palabras: hace hacen dedic empresa negocio servicio actividad
+portada: si
+Compramos, vendemos y movemos alimentación y bebidas. Tenemos tres negocios: exportación a África, Coca-Cola y bebidas al por mayor, y representación de marcas.
+enlace: empresa.html | Ver la empresa
+
+## ¿Exportáis a mi país?
+palabras: export africa pais envi envio contenedor puerto senegal marfil ghana nigeria mali burkina camerun marruecos tunez egipto kenia tanzania barco
+portada: si
+Trabajamos con Senegal, Costa de Marfil, Ghana, Nigeria, Mali, Burkina Faso, Camerún, Marruecos, Túnez, Egipto, Kenia y Tanzania. Si tu país no está en la lista, escríbenos y lo miramos.
+enlace: africa.html | Ver África
+
+## ¿Vendéis Coca-Cola y bebidas al por mayor?
+palabras: coca cola refresco bebida mayor mayorista cerveza lata botella pale caja bar restaurante hotel hosteleria tienda
+portada: si
+Sí. Vendemos Coca-Cola, refrescos, cerveza y vino al por mayor para hostelería, tiendas y distribuidores.
+enlace: al-por-mayor.html | Ver la venta al por mayor
+
+## ¿Qué vinos tenéis?
+palabras: vino rioja ribera tinto blanco bodega sangria crianza zumo mosto alcohol
+De mesa a crianza, con denominaciones como Rioja, Ribera del Duero, Terra Alta, Catalunya o Valdepeñas. También sangría, zumo de uva y espumosos sin alcohol.
+enlace: al-por-mayor.html | Ver la bodega
+
+## ¿Cuánto cuesta?
+palabras: precio cuesta cuanto tarifa presupuesto oferta descuento coste minimo
+peso: 3
+Los precios dependen del producto y de la cantidad. Dinos qué necesitas y cuánto, y te preparamos una propuesta.
+accion: colaborar
+
+## ¿Qué marcas representáis?
+palabras: represent marca mushbits shiitake seta chips snack vegano gluten
+Ahora representamos a Mushbits, chips de seta shiitake veganos y sin gluten. Y buscamos nuevas marcas de alimentación y bebidas.
+enlace: representadas.html | Ver Representadas
+
+## ¿Dónde está la tienda online?
+palabras: online web comprar ecommerce catalogo pedido app movil
+La tienda mayorista para comprar desde África está en preparación, en español, inglés, francés y portugués. Mientras tanto, atendemos los pedidos por correo.
+accion: colaborar
+
+## ¿De dónde viene el nombre?
+palabras: nombre significa significado origen historia mercader marchand grabado dibujo
+De los antiguos marchands, los mercaderes que vendían por las calles anunciándose a voces. Los personajes de la web son vendedores del París del siglo XVIII.
+enlace: origen.html | Ver el origen
+
+## ¿Dónde estáis?
+palabras: donde direccion barcelona oficina ubicacion almacen sitio
+Estamos en Barcelona. Si quieres visitarnos, escríbenos antes para acordar el día.
+accion: colaborar
+
+## Quiero colaborar con vosotros
+palabras: colabor trabaj proveedor socio alianza distribu empleo curriculum propuesta contact hablar persona telefono correo email llamar
+portada: si
+accion: colaborar
