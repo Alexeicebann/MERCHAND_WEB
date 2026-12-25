@@ -115,13 +115,20 @@ section{position:relative;padding:var(--aire) var(--lado)}
 .tarjeta .rotulo::after{content:" →";color:var(--burdeos)}
 
 /* Resultados */
-.marcas{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,2vw,30px) clamp(26px,4.4vw,76px);margin-top:clamp(40px,6vw,90px);font-weight:700;font-size:clamp(21px,2.5vw,42px);letter-spacing:-.045em;line-height:1.1;text-align:center}
-.marcas li{color:#8a8a8a;transition:color .3s}.marcas li:hover{color:var(--negro)}
+.cintas{margin:clamp(34px,5vw,80px) calc(var(--lado)*-1) 0;overflow:hidden;display:grid;gap:clamp(6px,1vw,16px)}
+.cinta{display:flex;width:max-content;animation:pasar 34s linear infinite}
+.cinta:nth-child(2){animation-direction:reverse;animation-duration:40s}
+.cintas:hover .cinta{animation-play-state:paused}
+.cinta ul{display:flex;flex:none}
+.cinta li{display:flex;align-items:center;font-weight:700;font-size:clamp(38px,6vw,104px);line-height:1.15;letter-spacing:-.055em;white-space:nowrap;transition:color .3s}
+.cinta li::after{content:"";width:.16em;height:.16em;margin:0 .4em;border-radius:50%;background:var(--burdeos)}
+.cinta li:hover{color:var(--burdeos)}
+@keyframes pasar{to{transform:translateX(-50%)}}
 .cifras{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:40px;margin-top:var(--aire)}
 .cifras div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:14px}
 .cifras dt{max-width:17em;color:var(--gris)}
-.cifras dd{font-size:clamp(68px,11vw,190px);font-weight:700;line-height:1;letter-spacing:-.07em;height:1em;overflow:hidden;display:flex}
-.cifras dd i{font:inherit;letter-spacing:inherit;display:block;transition:transform 1.6s cubic-bezier(.2,.8,.15,1)}
+.cifras dd{font-size:clamp(68px,11vw,190px);font-weight:700;line-height:1;letter-spacing:-.07em;height:1em;overflow:hidden;display:flex;padding-right:.08em}
+.cifras dd i{font:inherit;letter-spacing:inherit;display:block;text-align:center;transition:transform 1.8s cubic-bezier(.2,.75,.15,1) calc(var(--i)*.14s)}
 .cifras dd i span{display:block;height:1em}
 
 /* Ayuda */
@@ -237,4 +244,5 @@ footer{background:var(--negro);color:#fff;padding:0 var(--lado) 26px}
   html{scroll-behavior:auto}@view-transition{navigation:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .portada{height:100svh}
+  .cinta{width:auto}.cinta ul{flex:1;flex-wrap:wrap;padding:0 var(--lado)}.cinta ul+ul{display:none}
 }

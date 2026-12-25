@@ -92,17 +92,25 @@
     ver.observe(mapa);
   }
 
-  // Cifras que ruedan
+  // Cifras que ruedan cada vez que entran en pantalla
   if (!quieto) {
-    const rueda = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      rueda.unobserve(e.target);
-      $$('i', e.target).forEach(i => i.style.transform = `translateY(-${i.dataset.n}em)`);
-    }), { threshold: .4 });
+    const rueda = new IntersectionObserver(es => es.forEach(({ target, intersectionRatio: v }) => {
+      if (v > 0 && v < .9) return;
+      $$('i', target).forEach(i => {
+        i.style.transition = v ? '' : 'none';
+        i.style.transform = v ? `translateY(-${i.dataset.n}em)` : '';
+      });
+    }), { threshold: [0, .9], rootMargin: '0px 0px -12% 0px' });
     $$('.cifras dd').forEach(dd => {
       const n = dd.textContent.trim();
       dd.setAttribute('role', 'img'); dd.setAttribute('aria-label', n);
-      dd.innerHTML = [...n].map(d => `<i data-n="${d}">${[...Array(10).keys()].map(k => `<span>${k}</span>`).join('')}</i>`).join('');
+      dd.innerHTML = [...n].map((d, k) => `<i data-n="${+d + 10}" style="--i:${k}">${[...Array(20).keys()].map(x => `<span>${x % 10}</span>`).join('')}</i>`).join('');
+      // Cada columna toma el ancho de su cifra final, para que «12» no quede separado
+      const ajustar = () => $$('i', dd).forEach((i, k) => {
+        const s = document.createElement('span'); s.style.cssText = 'display:inline-block;position:absolute'; s.textContent = n[k];
+        i.append(s); i.style.width = s.getBoundingClientRect().width / parseFloat(getComputedStyle(dd).fontSize) + 'em'; s.remove();
+      });
+      ajustar(); document.fonts?.ready.then(ajustar);
       rueda.observe(dd);
     });
   }

@@ -145,6 +145,11 @@ galeria = [('ostras', '1738', 'Ostras', 'Vendedora de ostras con un cesto a la e
 marcas = ['Coca-Cola', 'Mushbits', 'Don Simón', 'Pata Negra', 'Antaño', 'Conde de Jauregui', 'Patio del Cura', 'Florium', 'Soliterra', 'Terra i Cel', 'Don Mendo', 'Elegido', 'Emparrado', 'Mayador', 'Greip']
 
 
+def cinta(nombres):
+    fila = ''.join(f'<li>{m}</li>' for m in nombres)
+    return f'<div class="cinta"><ul>{fila}</ul><ul aria-hidden="true">{fila}</ul></div>'
+
+
 def teja(href, marco, clase, nombre, tipo, extra='', tam='10.5vw'):
     return f'<a class="teja" href="{href}"{extra}><div class="marco {clase}">{marco}</div><span class="titulo" style="--t:{tam}" aria-hidden="true">{nombre}</span><span class="pie-teja"><b>{nombre}</b><span class="rotulo">{tipo}</span></span></a>'
 
@@ -200,7 +205,7 @@ pagina('index.html', 'Merchand Alimentación y Bebidas', 'Merchand de Alimentaci
 
 <section class="blanco" id="marcas">
   <p class="rotulo punto" style="text-align:center">Marcas de nuestro catálogo</p>
-  <ul class="marcas">{''.join(f'<li>{m}</li>' for m in marcas)}</ul>
+  <div class="cintas">{cinta(marcas[:8])}{cinta(marcas[8:])}</div>
   <dl class="cifras">
     <div><dt class="rotulo">Año de inicio</dt><dd>2022</dd></div>
     <div><dt class="rotulo">Líneas de negocio</dt><dd>3</dd></div>
