@@ -43,5 +43,5 @@ Responde con textos preparados y funciona en el navegador, sin servidor ni coste
 
 ## Imágenes
 
-- Grabados de Caylus según Bouchardon, «Les Cris de Paris» (1737–1746), The Metropolitan Museum of Art, Open Access (CC0). Objetos 398028, 398055, 398061, 398220, 398839, 399100 y 399123.
+- Grabados de Caylus según Bouchardon, «Les Cris de Paris» (1737–1746), The Metropolitan Museum of Art, Open Access (CC0). Objetos 398028, 398055, 398061, 398220, 398839 y 399100.
 - Mushbits: presentación comercial de la marca. Botellas (`assets/img/catalogo`): catálogo de la tienda de Merchand.
