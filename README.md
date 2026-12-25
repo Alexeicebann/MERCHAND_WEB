@@ -5,7 +5,8 @@ Web estática, sin compilación: `index.html`, `legal.html`, `css/`, `js/` y `as
 ## Identidad
 
 - Colores: burdeos del logo `#531f2e`, y sus variantes `#2a0d17`, `#8a2f49` y `#f1dde2`, más blanco. Están al inicio de `css/styles.css`.
-- Tipografías (licencia OFL, incluidas en `assets/fonts`): Rubik para títulos y texto, Chakra Petch para rótulos.
+- Tipografías (licencia OFL, en `assets/fonts`): Inter Tight para títulos y texto, Instrument Serif Italic para palabras destacadas, JetBrains Mono para rótulos y botones.
+- Documento de identidad de marca: https://claude.ai/artifact/VHUBRTi6Av1C9TbAajoCnZ
 - `assets/logo-merchand.svg` es una vectorización del PNG. Sustituir por el original si existe.
 
 ## Pendiente antes de publicar
