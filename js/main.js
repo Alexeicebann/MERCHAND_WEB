@@ -14,6 +14,27 @@
     $$('a,.abrir-chat', menu).forEach(a => a.addEventListener('click', () => menu.close()));
   }
 
+  // Títulos grandes partidos en letras: cada una crece un poco al pasar el ratón (el tamaño está en styles.css)
+  if (!quieto && matchMedia('(hover:hover)').matches) $$('h1:not(.palabra),h2:not(.letras),.siguiente b,#menu li a,#menu li button').forEach(t => {
+    if (t.closest('.documento')) return;
+    const lector = t.closest('.siguiente') || t;
+    lector.setAttribute('aria-label', lector.textContent.replace(/\s+/g, ' ').trim());
+    const caja = document.createElement('span'); caja.setAttribute('aria-hidden', 'true'); caja.append(...t.childNodes);
+    const textos = [], w = document.createTreeWalker(caja, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) textos.push(w.currentNode);
+    textos.forEach(n => {
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(p => {
+        if (!p.trim()) return f.append(p);
+        const s = document.createElement('span'); s.className = 'pieza';
+        [...p].forEach(c => { const l = document.createElement('span'); l.className = 'crece'; l.textContent = c; s.append(l); });
+        f.append(s);
+      });
+      n.replaceWith(f);
+    });
+    t.append(caja);
+  });
+
   // Portada: zoom centrado. El palo de la «h» queda en el centro exacto de la pantalla y la llena de negro.
   const palabra = $('.palabra');
   if (palabra && !quieto) {
@@ -33,6 +54,7 @@
       const k = tope(z * 1.6), cx = palabra.offsetWidth / 2, cy = palabra.offsetHeight / 2;
       const fx = foco.x + (cx - foco.x) * k, fy = foco.y + (cy - foco.y) * k;
       palabra.style.transform = z ? `translate(${fx - s * foco.x}px,${fy - s * foco.y}px) scale(${s})` : '';
+      palabra.classList.toggle('zoom', z > .02);
       figura.style.transform = `scale(${1 + z * .25})`;
       figura.style.opacity = 1 - tope((p - .12) / .33);
       notas.forEach(n => n.style.opacity = 1 - tope(p / .12));
